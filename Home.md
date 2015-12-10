@@ -38,3 +38,11 @@ There are questions that have not been fully answered yet, like is it better to 
 I lean towards only offering a secure version at the point where this software is run by a service provider. I don't think I want the ability to subvert my user's privacy so that I cannot be forced to do so in private like was attempted with [lavabit](http://www.theguardian.com/commentisfree/2014/may/20/why-did-lavabit-shut-down-snowden-email).
 
 I lean towards offering an insecure version that can be installed and run on anyone's own computer as they might secure their own instance through other means (run everything locally on a disk with full disk encryption).
+
+#Licenses in use
+* ELK Banking specific code MIT
+* elasticsearch [Apache 2.0](https://github.com/elastic/elasticsearch/blob/master/LICENSE.txt)
+* logstash [Apache 2.0](https://github.com/elastic/logstash/blob/master/LICENSE)
+* kibana [Apache 2.0](https://github.com/elastic/kibana/blob/master/LICENSE.md)
+* banking.js [MIT](https://github.com/euforic/banking.js/)
+* meteor [MIT](https://github.com/meteor/meteor/blob/devel/LICENSE.txt)
