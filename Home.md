@@ -9,6 +9,24 @@ Some of the key features of the software would be:
 
 [Trello board](https://trello.com/b/1hrlxF6b/elk-banking) used to track development and features.
 
+#Installation
+This process is tough and is an area that will be improved upon but I have opted to release what I have, however difficult to install and setup, in the hopes that if I am never able to work on this again I have at least provided someone else a starting point to move forward from and that anyone who is willing to take the time to follow these steps can actually reap the benefits of this software now without waiting for some more mature easier to setup future version that may never happen.
+
+I will walk you through the process of recreating the environment I use to run and develop the software, any deviation for this for now will have to be worked out by you until we can get a nicer setup process in place.
+
+Steps to get your ELK Banking instance going please install the following:
+
+* [arch linux](https://wiki.archlinux.org/index.php/Installation_guide)
+* [aura](https://wiki.archlinux.org/index.php/Aura)
+* [meteor](https://aur.archlinux.org/packages/meteor-js/) using `sudo aura -A meteor`
+* ELK stack `sudo pacman -S elasticsearch`, `sudo aura -A logstash kibana`
+* `git clone https://github.com/ChrisMagnuson/elkbanking`
+
+Steps to start up your ELK Banking environment:
+
+* `sudo systemctl start elasticsearch kibana`
+* cd elkbanking && meteor
+
 
 #Plans for the future
 My intent is that one day there would be service providers running this software and that at least a [zero knowledge](https://spideroak.com/features/zero-knowledge) version of this software exists that would allow only the user of the service and not the service provider to access their data.
