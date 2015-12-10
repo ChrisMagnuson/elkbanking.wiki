@@ -21,11 +21,21 @@ Steps to get your ELK Banking instance going please install the following:
 * [meteor](https://aur.archlinux.org/packages/meteor-js/) using `sudo aura -A meteor`
 * ELK stack `sudo pacman -S elasticsearch`, `sudo aura -A logstash kibana`
 * `git clone https://github.com/ChrisMagnuson/elkbanking`
+* Look up your bank's information on [OFXHome.com](OFXHome.com)
+* `cd nodejs`
+* `vim index.js`
+  * Edit it to include
+    * Your bank's specific fid, fidOrg, and url
+    * Your bank bankId (bank account number, be sure to make this a string), user (online banking username), password (online banking password)
+
+**This is extremely dangerous, you now have your bank account information in a directory with an initialized git repository. Never commit changes to the index.js file to your repository or you may inadvertently share your bank account information with the world. If you are not developing ELK banking but just using it you are ok, but if you ever want to make a change you need to be careful. I am working to make this safer but for now this warning will have to suffice.**
+* `cd ..\logstash`
+* `vim transactionsJSON.conf` and edit 
 
 Steps to start up your ELK Banking environment:
 
 * `sudo systemctl start elasticsearch kibana`
-* cd elkbanking && meteor
+* `cd elkbanking && meteor`
 
 
 #Plans for the future
