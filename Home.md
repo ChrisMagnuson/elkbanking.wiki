@@ -14,13 +14,15 @@ This process is tough and is an area that will be improved upon but I have opted
 
 I will walk you through the process of recreating the environment I use to run and develop the software, any deviation for this for now will have to be worked out by you until we can get a nicer setup process in place.
 
-Steps to get your ELK Banking instance going please install the following:
+##Steps to get your ELK Banking instance going please install the following:
 
 * [arch linux](https://wiki.archlinux.org/index.php/Installation_guide)
 * [aura](https://wiki.archlinux.org/index.php/Aura)
 * [meteor](https://aur.archlinux.org/packages/meteor-js/) using `sudo aura -A meteor`
 * ELK stack `sudo pacman -S elasticsearch`, `sudo aura -A logstash kibana`
 * `git clone https://github.com/ChrisMagnuson/elkbanking`
+
+##Download transactions from your bank and convert them to json format:
 * Look up your bank's information on [OFXHome.com](OFXHome.com)
 * `cd nodejs`
 * `vim index.js`
@@ -29,14 +31,23 @@ Steps to get your ELK Banking instance going please install the following:
     * Your bank bankId (bank account number, be sure to make this a string), user (online banking username), password (online banking password)
 
 **This is extremely dangerous, you now have your bank account information in a directory with an initialized git repository. Never commit changes to the index.js file to your repository or you may inadvertently share your bank account information with the world. If you are not developing ELK banking but just using it you are ok, but if you ever want to make a change you need to be careful. I am working to make this safer but for now this warning will have to suffice.**
+* Save and quit vim
+* `node index.js`
+  * You should now have a file in your home directory with a name something like `2015-12-11T00:06:58.877Z-20141001-20151222-transactions.json`
+
+##Imported the downloaded transactions via logstash into elasticsearch:
 * `cd ..\logstash`
-* `vim transactionsJSON.conf` and edit 
+* `vim transactionsJSON.conf` 
+  * You will need to add lines like `gsub => [ "DateTimeOfTransaction", "\[\-5:EST\]", "-05:00" ]` to match whatever timezones are present in your transactions and convert the OFX timezones like [-5:EST] to more generic timezone offsets like -05:00
+* Save and quit vim
+* `/opt/logstash/bin/logstash -f transactionsJSON.conf`
+  * You should see a '.' for each transaction imported
+  * If you get date parse errors make sure you caught all the timezones in your transactions
 
-Steps to start up your ELK Banking environment:
-
+##Analyze transactions in kibana:
 * `sudo systemctl start elasticsearch kibana`
-* `cd elkbanking && meteor`
-
+* Open a web browser to localhost:5601
+* to be continued, google for videos on analyzing data with Kibana
 
 #Plans for the future
 My intent is that one day there would be service providers running this software and that at least a [zero knowledge](https://spideroak.com/features/zero-knowledge) version of this software exists that would allow only the user of the service and not the service provider to access their data.
